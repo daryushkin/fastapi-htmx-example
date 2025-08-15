@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind content;
+@tailwind utilities;
+
+body {
+  background-color: rgb(247 254 231)
+}

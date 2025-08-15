@@ -18,14 +18,23 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.31.0",
+    "@tailwindcss/vite": "^4.1.12",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vitejs/plugin-vue-jsx": "^5.0.1",
     "@vue/eslint-config-prettier": "^10.2.0",
+    "autoprefixer": "^10.4.21",
     "eslint": "^9.31.0",
     "eslint-plugin-vue": "~10.3.0",
     "globals": "^16.3.0",
+    "postcss": "^8.5.6",
     "prettier": "3.6.2",
-    "vite": "^7.0.6",
+    "tailwindcss": "^4.1.12",
+    "vite": "^7.1.2",
     "vite-plugin-vue-devtools": "^8.0.0"
-  }
+  },
+  "description": "```sh npm create vue@latest // Создаем проект в папке с проектами npm create vite@latest my-project git init && git add -A && git commit -m \"initial commit\" // Инициализируем репозиторий ```",
+  "main": "eslint.config.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

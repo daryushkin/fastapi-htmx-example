@@ -1,11 +1,18 @@
-<script setup></script>
+<script setup>
+  import Header from './componenets/Header.vue';
+  import CardList from './componenets/CardList.vue';
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div class="bg-white w-4/5 m-auto rouded-xl shadow-xl mt-10">
+    <Header />
+
+    <div class="p-10">
+      <h2 class="text-3xl font-bold mb-">Все товары</h2>
+      <CardList />
+    </div>
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+</style>

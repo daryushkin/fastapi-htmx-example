@@ -1,19 +1,36 @@
 # vue-petshop
 
-This template should help get you started developing with Vue 3 in Vite.
+```sh
+npm create vue@latest // Создаем проект в папке с проектами
+npm create vite@latest my-project
+git init && git add -A && git commit -m "initial commit" // Инициализируем репозиторий
+```
 
-## Recommended IDE Setup
+Добавляем в проект необходимые пакеты:
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Vue Language Features;
+- Vetur;
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Устанавливаем зависимости
+Для tailwindcss читаем здесь: <https://tailwindcss.com/docs/installation/using-vite>
 
 ```sh
-npm install
+npm install tailwindcss @tailwindcss/vite (npm install -D tailwindcss @tailwindcss/vite)
+
+npx clear-npx-cache
+npm audit fix --force
+```
+
+Для отладки проектов на Vue необходимо установить расширение
+
+```sh
+vue.js devtools
+```
+
+Для формирования структуры файла используем snippet и жмём tab
+
+```sh
+vbase
 ```
 
 ### Compile and Hot-Reload for Development
