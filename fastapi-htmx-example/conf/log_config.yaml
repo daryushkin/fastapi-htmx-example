@@ -1,0 +1,47 @@
+version: 1
+disable_existing_loggers: true
+formatters:
+    structured:
+        format: '%(asctime)s.%(msecs)03d,%(name)s,%(levelname)s,%(message)r'
+        datefmt: '%d.%m.%Y %H:%M:%S'
+handlers:
+#    journald:
+#        class: uspd.journal.MySystemdJournalHandler
+#        level: DEBUG
+#        ident: web-interface
+    file:
+        class: logging.handlers.WatchedFileHandler
+        filename: web-interface.log #/tmp/uspd/web-interface.log #/var/log/uspd/web-interface/web-interface.log
+        mode: at
+        formatter: structured
+    console:
+        class: logging.StreamHandler
+        level: DEBUG
+        formatter: structured
+        stream: ext://sys.stdout
+
+loggers:
+    main:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]
+    dbus:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]
+    db:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]
+    repo:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]
+    router:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]
+    cache:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]
+    core:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]
+    uvicorn:
+        level: DEBUG
+        handlers: [file, console] #handlers: [journald, file, console]

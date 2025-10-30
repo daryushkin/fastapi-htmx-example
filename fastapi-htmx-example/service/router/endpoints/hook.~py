@@ -1,0 +1,18 @@
+import logging
+
+from fastapi import HTTPException
+from fastapi import Request
+
+from service.core.session import Session
+from service.dto.constants import Cookies
+
+log = logging.getLogger("router")
+
+
+async def hook(request: Request):
+    user_role = request.cookies.get(Cookies.USER_ROLE_KEY)
+    access_token = request.cookies.get(Cookies.ACCESS_TOKEN_KEY)
+
+    err = Session().validate(access_token, user_role)
+    if err is not None:
+        raise HTTPException(status_code=302, detail="X-Token header invalid", headers={"Location": "/index"})

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+  <script src="/static/js/htmx.min.js"></script>
+  <script src="/static/js/bootstrap.min.js"></script>
+  <script src="/static/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/jquery-3.7.1.slim.min.js"></script>
+  <script src="/static/js/json-enc.js"></script>
+</head>
+
+<body style="overflow-x:hidden; overflow-y:hidden">
+<div class="container-fluid">
+    <div id="parent-div" class="row bg-dark">
+
+      <header>
+          <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark">
+
+            <div class="container-fluid">
+<!--              <a class="navbar-brand" href="">USPD</a>-->
+<!--              <button class="navbar-toggler" type="button"-->
+<!--                  data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"-->
+<!--                  aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">-->
+<!--                <span class="navbar-toggler-icon"></span>-->
+<!--              </button>-->
+
+
+              <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/index">Домой</a>
+                  </li>
+
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Настройки
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink">
+                      <li><a class="dropdown-item" href="/settings/uspd">УСПД</a></li>
+                      <li><div class="dropdown-divider"></div></li>
+                      <li><a class="dropdown-item" href="/settings/general" disabled="true">Общие</a></li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                      <a class="nav-link" href="/api/v1/uspd">УСПД</a>
+                  </li>
+                  <li class="nav-item">
+                      <a class="nav-link disabled" href="/api/v1/uspd">ПУ</a>
+                  </li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                  <li class="nav-item">
+                      <a class="nav-link disabled" href="/login"> Sign In</a>
+                  </li>
+                  <li class="nav-item">
+                      <li>
+                        <form
+                          class="form-inline mt-2 mt-md-0"
+                          hx-post= "/logout"
+                          hx-ext="json-enc"
+                          hx-replace-url="true"
+                          hx-target="#parent-div"
+                        >
+                            <button class="btn btn-dark my-2 my-sm-0" type="submit"> Sign Out</button>
+                        </form>
+                      </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+      </header>
+
+      <div class="vh-100 mw-100 bg-gradient text-white d-flex align-items-center justify-content-center">
+         <div class="card-body">
+            {% block content %}
+            {% endblock %}
+         </div>
+      </div>
+
+      <footer class="fixed-bottom text-white bg-black py-3">
+        <div class="container">
+          <span>
+              &copy; MilanIC, 2025; <a href='https://milandr.ru/'>Milandr.ru</a>
+          </span>
+        </div>
+      </footer>
+
+    </div>
+</div>
+</body>
+</html>

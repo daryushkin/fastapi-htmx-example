@@ -1,0 +1,9 @@
+log_levels:
+    main: DEBUG
+    dbus: DEBUG
+    db: DEBUG
+    repo: DEBUG
+    router: DEBUG
+    cache: DEBUG
+    core: DEBUG
+    uvicorn: DEBUG
