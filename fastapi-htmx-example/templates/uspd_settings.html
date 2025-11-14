@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-     <div id="uspd-parent-div" class="d-flex align-items-start justify-content-start vh-100">
+<div id="table-and-modal">
+
+
+     <div id="uspd-parent" class="d-flex align-items-start justify-content-start vh-100">
         <div class="card bg-transparent" style="margin: 0; width: 100%; height: 99%">
 
           <div class="col-6">
-            <table id="myTable" class="table table-bordered caption-top table-striped mt-5 p-1">
+            <table id="_" class="table table-bordered caption-top table-striped mt-5 p-1">
               <caption class="h4 text-white-50 fst-italic">Настройки УСПД</caption>
               <thead class="table-dark">
                 <tr>
@@ -17,7 +20,7 @@
               </thead>
 
               {% if uspd %}
-                <tbody class="table-dark">
+                <tbody class="table-dark" id="uspd-settings-table">
                   <tr>
                     <td class="text-end">{{ uspd.id }}</td>
                     <td>{{ uspd.address }}</td>
@@ -32,7 +35,7 @@
             <div class="d-grid gap-2 d-md-flex justify-content-md-end">
               <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#uspdModal"
                 data-bs-address = '{{ uspd.address }}'
-                data-bs-access-level = '{{ uspd.access_level }}'
+                data-bs-access_level = '{{ uspd.access_level }}'
                 data-bs-password = '{{ uspd.password }}'
               >
                 Редактировать
@@ -44,103 +47,93 @@
       </div>
 
 
-<!-- Modal -->
-<div class="modal fade" id="uspdModal" tabindex="-1" aria-labelledby="uspdModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog modal-dialog-centered">
-    <div class="modal-content bg-dark text-white">
+    <!-- Modal -->
+    <div class="modal fade" id="uspdModal" tabindex="-1" aria-labelledby="uspdModalLabel" aria-hidden="true"
+      data-bs-keyboard="false" data-bs-backdrop="static">
+      <div class="modal-dialog modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
 
-<form
-      hx-post="/settings/uspd"
-      hx-ext="json-enc"
-      hx-target="#response-div"
-      hx-swap="beforeend"
->
+          <form
+              hx-post="/settings/uspd"
+              hx-ext="json-enc"
+              hx-target="#table-and-modal"
+          >
 
+              <!-- Header -->
+              <div class="modal-header bg-dark text-warning">
+                <h1 class="modal-title fs-5" id="uspdModalLabel">Настройки УСПД</h1>
+        <!--        <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>-->
+              </div>
 
-      <!-- Header -->
-      <div class="modal-header bg-dark text-warning">
-        <h1 class="modal-title fs-5" id="uspdModalLabel">Настройки УСПД</h1>
-        <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
+              <!-- Body -->
+              <div class="modal-body bg-dark text-white">
+                  <div><input id="id" name="id" value="{{ uspd.id }}" hidden="true"></div>
+
+                  <div class="input-group mb-3">
+                    <span class="input-group-text bg-secondary text-dark justify-content-end"
+                          style="width: 120px">Address</span>
+                    <input id="address" name="address"
+                           type="text" class="form-control" placeholder="Input address..."
+                           aria-label="Address" aria-describedby="address" required>
+                  </div>
+                  <div class="input-group mb-3">
+                    <label class="input-group-text bg-secondary text-dark justify-content-end" style="width: 120px" for="access_level">Access level</label>
+                    <select id="access_level" name="access_level" class="form-select" required>
+                      <option value="public_client">public client</option>
+                      <option value="reader">reader</option>
+                      <option value="configurator">configurator</option>
+                    </select>
+                  </div>
+                  <div class="input-group mb-0">
+                    <span class="input-group-text bg-secondary text-dark justify-content-end" style="width: 120px">Password</span>
+                    <input id="password" name="password"
+                           type="text" class="form-control" placeholder="Input password..."
+                           aria-label="Password" aria-describedby="password" required>
+                  </div>
+              </div>
+
+              <!-- Footer -->
+              <div class="modal-footer">
+                <button id="closeButton" type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="update_uspd()">
+                  Отменить
+                </button>
+                <button id="saveButton" type="submit" class="btn btn-primary">
+                  Сохранить
+                </button>
+              </div>
+
+          </form>
+
+        </div>
       </div>
-
-      <!-- Body -->
-      <div class="modal-body bg-dark text-white">
-          <div>
-            <input id="id" name="id" value="{{ uspd.id }}" hidden="true">
-          </div>
-
-          <div class="input-group mb-3">
-            <span class="input-group-text bg-secondary text-dark justify-content-end"
-                  style="width: 120px">Address</span>
-            <input id="address" name="address"
-                   type="text" class="form-control" placeholder="Input address..."
-                   aria-label="Address" aria-describedby="address" required value="">
-          </div>
-          <div class="input-group mb-3">
-            <label class="input-group-text bg-secondary text-dark justify-content-end" style="width: 120px" for="access_level">Access level</label>
-            <select id="access_level" name="access_level" class="form-select">
-              <option selected>Choose...</option>
-              <option value="public_client">public client</option>
-              <option value="reader">reader</option>
-              <option value="configurator">configurator</option>
-            </select>
-          </div>
-          <div class="input-group mb-0">
-            <span class="input-group-text bg-secondary text-dark justify-content-end" style="width: 120px">Password</span>
-            <input id="password" name="password"
-                   type="text" class="form-control" placeholder="Input password..."
-                   aria-label="Password" aria-describedby="password" required value="">
-          </div>
-      </div>
-
-      <!-- Footer -->
-      <div id="response-div"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отменить</button>
-        <button id="saveButton" type="submit" class="btn btn-primary" data-bs-dismiss="modal">
-          Сохранить
-        </button>
-      </div>
-
-</form>
-
-
     </div>
-  </div>
+
 </div>
 
-
 <script>
-    const myModal = document.getElementById('uspdModal');
-    myModal.addEventListener('show.bs.modal', event => {
-        // Button that triggered the modal
-        const button = event.relatedTarget;
+  const myModal = document.getElementById('uspdModal');
+  myModal.addEventListener('show.bs.modal', event => {
+      // Button that triggered the modal
+      const button = event.relatedTarget;
 
-        // Extract info from data-bs-* attributes
-        const address = button.getAttribute('data-bs-address');
-        const access_level = button.getAttribute('data-bs-access_level');
-        const password = button.getAttribute('data-bs-password');
+      // Extract info from data-bs-* attributes
+      const address = button.getAttribute('data-bs-address');
+      const access_level = button.getAttribute('data-bs-access_level');
+      const password = button.getAttribute('data-bs-password');
 
-        // Update the modal's content
-        const modalAddress = document.getElementById('address');
-        const modalPassword = document.getElementById('password');
-        const modalAccessLevel = document.getElementById('access_level');
+      // Update the modal's content
+      const modalAddress = document.getElementById('address');
+      const modalPassword = document.getElementById('password');
+      const modalAccessLevel = document.getElementById('access_level');
 
-        modalAddress.value = address;
-        modalPassword.value = password;
-        modalAccessLevel.value = access_level;
-    });
+      modalAddress.value = address;
+      modalPassword.value = password;
+      modalAccessLevel.value = access_level;
+  });
 
-  // $('#myModal').modal('hide');
-
-  // document.getElementById('saveButton').addEventListener('click', function() {
-  //   const myModalEl = document.getElementById('uspdModal');
-  //   const modal = bootstrap.Modal.getInstance(myModalEl);
-  //   if (modal) {
-  //       modal.hide();
-  //   }
-  //
-  // });
+  document.body.addEventListener("showMessage", function(evt) {
+    show_toast(evt.detail.value);
+  })
 
 </script>
 

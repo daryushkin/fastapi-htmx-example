@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  <button type="button" class="btn btn-primary" id="infoToastBtn"
+    onclick="show_toast('Test !!!')"
+  >
+    Show good info
+  </button>
+  <button type="button" class="btn btn-primary" id="liveToastBtn">Show bad info</button>
+
+
+
+
+<!--  <div class="toast-container position-fixed top-0 end-0 p-10">-->
+<!--    <div id="liveToast" class="toast text-bg-warning" role="alert" aria-live="assertive" aria-atomic="true">-->
+<!--      <div class="toast-header">-->
+<!--        <strong class="me-auto">Предупреждение!</strong>-->
+<!--        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>-->
+<!--      </div>-->
+<!--      <div class="toast-body">-->
+<!--        {{ description }}-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+
+
+<!--<div class="toast-container position-fixed bottom-0 end-0 p-3">-->
+<!--  <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">-->
+<!--    <div class="toast-header">-->
+<!--      <img src="..." class="rounded me-2" alt="...">-->
+<!--      <strong class="me-auto">Bootstrap</strong>-->
+<!--      <small>11 mins ago</small>-->
+<!--      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>-->
+<!--    </div>-->
+<!--    <div class="toast-body">-->
+<!--      Hello, world! This is a toast message.-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
+
+
+
+<!--<script>-->
+<!--    // function showToast() {-->
+<!--    //   const toastEl = document.getElementById("myToast");-->
+<!--    //   const toast = new bootstrap.Toast(toastEl, {-->
+<!--    //     delay: 3000,-->
+<!--    //   });-->
+<!--    //   toast.show();-->
+<!--    // }-->
+<!--    // showToast();-->
+
+<!--  // const toastTrigger = document.getElementById('infoToastBtn')-->
+<!--  // const toastInfoExample = document.getElementById('infoToast')-->
+<!--  //-->
+<!--  // if (toastTrigger) {-->
+<!--  //   const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastInfoExample)-->
+<!--  //   toastTrigger.addEventListener('click', () => {-->
+<!--  //     toastBootstrap.show()-->
+<!--  //   })-->
+<!--  // }-->
+
+<!--const toastTrigger = document.getElementById('liveToastBtn')-->
+<!--const toastLiveExample = document.getElementById('liveToast')-->
+
+<!--if (toastTrigger) {-->
+<!--  const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample, {-->
+<!--    delay: 3000,-->
+<!--  })-->
+
+<!--  toastTrigger.addEventListener('click', () => {-->
+<!--    toastBootstrap.show()-->
+<!--  })-->
+<!--}-->
+<!--</script>-->
+
+{% endblock %}

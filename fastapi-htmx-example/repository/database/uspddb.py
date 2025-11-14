@@ -20,9 +20,12 @@ class UspdDatabase:
       password TEXT NOT NULL);
   """
   APPEND_FAKE_DATA_SCRIPT = "INSERT INTO uspds(address, access_level, password) VALUES (?,?,?);"
+  SELECT_USPDS_SCRIPT = "SELECT * FROM uspds"
+  UPDATE_USPD_SCRIPT = "UPDATE uspds SET address=?, access_level=?, password=? WHERE id = ?;"
 
 
   def __init__(self, db_name):
+    self._db_name = db_name
     if not check_db_exists(db_name):
       try:
         self._conn = sqlite3.connect(db_name)
@@ -56,7 +59,7 @@ class UspdDatabase:
     uspds: list[UspdModel] = []
 
     try:
-      self._cur.execute("SELECT * FROM uspds")
+      self._cur.execute(self.SELECT_USPDS_SCRIPT)
       rows = self._cur.fetchall()
       for row in rows:
         uspd = UspdModel(row[0], row[1], row[2], row[3])
@@ -67,3 +70,28 @@ class UspdDatabase:
     except Exception as err:
       log.error("failed getting counter's info: ", err)
       return None
+
+
+  def update(self, uspd) -> UspdModel | None:
+    try:
+      with sqlite3.connect(self._db_name) as conn:
+        cursor = conn.cursor()
+        cursor.execute(self.UPDATE_USPD_SCRIPT, (uspd.address, uspd.access_level, uspd.password, uspd.id))
+        return uspd
+
+    except sqlite3.Error as err:
+      raise ValueError(err.args[0])
+
+
+
+
+
+
+    # try:
+    #   self._cur.execute(self.UPDATE_USPD_SCRIPT,
+    #                     (uspd.address, uspd.access_level, uspd.password, uspd.id))
+    #   self._conn.commit()
+    #   return uspd
+    #
+    # except Exception as err:
+    #   raise ValueError(err.args[0])

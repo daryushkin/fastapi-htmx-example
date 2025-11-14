@@ -1,11 +1,9 @@
 import logging
-from typing import Any
 
 from conf.config import settings
 from repository.database.uspddb import UspdDatabase
 from repository.models.uspd import UspdModel
 
-# from repository.models import UspdModel
 
 log = logging.getLogger("repo")
 
@@ -26,7 +24,6 @@ class UspdsRepository:
 
   def __init__(self):
     self._USPDS_DB_FILE = settings.USPDS_DB_FILE if settings.REGIME_MOCK else '/opt/uspds.db'
-
     try:
       UspdDatabase(db_name=self._USPDS_DB_FILE)
 
@@ -36,7 +33,6 @@ class UspdsRepository:
 
 
   def get_data(self) -> list[UspdModel] | None:
-    uspds: list[UspdModel] = []
     try:
       db = UspdDatabase(db_name=self._USPDS_DB_FILE)
       uspds = db.get_data()
@@ -45,3 +41,13 @@ class UspdsRepository:
     except Exception as err:
       log.error(f"Error get USPD data from DB: {err}")
       return None
+
+  def update(self, data) -> UspdModel | None:
+    try:
+      db = UspdDatabase(db_name=self._USPDS_DB_FILE)
+      uspd = db.update(data)
+      if uspd is not None:
+        return uspd
+
+    except Exception as err:
+      raise ValueError(err.args[0])

@@ -8,26 +8,33 @@
   <script src="/static/js/htmx.min.js"></script>
   <script src="/static/js/bootstrap.min.js"></script>
   <script src="/static/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/popper.min.js"></script>
   <script src="/static/js/jquery-3.7.1.slim.min.js"></script>
   <script src="/static/js/json-enc.js"></script>
+  <script src="/static/js/script.js"></script>
 </head>
 
 <body style="overflow-x:hidden; overflow-y:hidden">
 <div class="container-fluid">
+
+    <div class="toast-container position-fixed top-0 end-0 p-10">
+      <div id="myToast" class="toast text-bg-warning" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">Внимание!</strong>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div id="myToast-body" class="toast-body">
+          {{ description }}
+        </div>
+      </div>
+    </div>
+
     <div id="parent-div" class="row bg-dark">
 
       <header>
           <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark">
 
             <div class="container-fluid">
-<!--              <a class="navbar-brand" href="">USPD</a>-->
-<!--              <button class="navbar-toggler" type="button"-->
-<!--                  data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"-->
-<!--                  aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">-->
-<!--                <span class="navbar-toggler-icon"></span>-->
-<!--              </button>-->
-
-
               <div class="collapse navbar-collapse">
                 <ul class="navbar-nav me-auto">
 
