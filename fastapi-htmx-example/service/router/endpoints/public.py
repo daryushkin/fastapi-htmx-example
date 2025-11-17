@@ -79,19 +79,29 @@ async def update_uspd_settings(request: Request, uspd: Uspd):
   try:
     uspd = UspdsRepository().update(uspd)
     if not uspd is None:
-      response = RedirectResponse(url="/settings/uspd",
-                                  status_code=status.HTTP_204_NO_CONTENT,
-                                  headers={
-                                    "HX-Trigger": json.dumps({"showMessage": "Настройки УСПД успешно сохранены"}),
-                                  },)
+      args = {
+        "request": request,
+        "title": 'USPD settings',
+        "uspd": uspd,
+      }
+      response = Templates.TemplateResponse("uspd_settings.html", args)
+      response.headers['HX-Trigger'] = json.dumps({"showMessage": "Настройки УСПД успешно сохранены"})
       return response
+
+      # response = RedirectResponse(url="/settings/uspd",
+      #                             status_code=status.HTTP_204_NO_CONTENT,
+      #                             headers={
+      #                               "HX-Trigger": json.dumps({"showMessage": "Настройки УСПД успешно сохранены"}),
+      #                             },
+      #                             )
+      # return response
 
   except Exception as err:
     response = RedirectResponse(url="/settings/uspd",
                                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                                 headers={
                                   "HX-Trigger": json.dumps({"showMessage": err})
-                                }, )
+                                },)
     return response
 
 
