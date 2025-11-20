@@ -17,6 +17,7 @@
 <body style="overflow-x:hidden; overflow-y:hidden">
 <div class="container-fluid">
 
+    <!-- Toast component start -->
     <div class="toast-container position-fixed top-0 end-0 p-10">
       <div id="myToast" class="toast text-bg-warning" role="alert" aria-live="assertive" aria-atomic="true">
         <div class="toast-header">
@@ -28,6 +29,7 @@
         </div>
       </div>
     </div>
+    <!-- Toast component end -->
 
     <div id="parent-div" class="row bg-dark">
 
@@ -52,32 +54,8 @@
                       <li><a class="dropdown-item" href="/settings/general" disabled="true">Общие</a></li>
                     </ul>
                   </li>
-
-                  <li class="nav-item">
-                      <a class="nav-link" href="/api/v1/uspd">УСПД</a>
-                  </li>
-                  <li class="nav-item">
-                      <a class="nav-link disabled" href="/api/v1/uspd">ПУ</a>
-                  </li>
                 </ul>
 
-                <ul class="nav navbar-nav navbar-right">
-                  <li class="nav-item">
-                      <a class="nav-link disabled" href="/login"> Sign In</a>
-                  </li>
-                  <li class="nav-item">
-                      <li>
-                        <form
-                          class="form-inline mt-2 mt-md-0"
-                          hx-post= "/logout"
-                          hx-ext="json-enc"
-                          hx-replace-url="true"
-                          hx-target="#parent-div"
-                        >
-                            <button class="btn btn-dark my-2 my-sm-0" type="submit"> Sign Out</button>
-                        </form>
-                      </li>
-                </ul>
               </div>
             </div>
           </nav>

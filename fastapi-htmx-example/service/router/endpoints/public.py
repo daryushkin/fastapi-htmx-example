@@ -1,5 +1,6 @@
 import logging, json
 from http.client import HTTPResponse
+from optparse import Values
 
 from fastapi import APIRouter, Request
 from starlette import status
@@ -49,15 +50,15 @@ async def index(request: Request):
   })
 
 
-@public_api.get("/settings/uspd", response_class=HTMLResponse)
+# @public_api.get("/settings/uspd", response_class=HTMLResponse)
+@public_api.get("/settings/uspd", tags=["uspd"])
 async def uspd_settings(request: Request):
-  uspd_list = UspdsRepository().get_data()
+  uspd_list: list[UspdModel] | None = UspdsRepository().get_all()
   if not uspd_list is None:
-
     args = {
       "request": request,
       "title": 'USPD settings',
-      "uspd": uspd_list[0]
+      "uspds": uspd_list
     }
     return Templates.TemplateResponse("uspd_settings.html", args)
 
@@ -74,15 +75,40 @@ async def uspd_settings(request: Request):
 
 
 @public_api.post("/settings/uspd", tags=["uspds"])
-async def update_uspd_settings(request: Request, uspd: Uspd):
-  # log.info(uspd)
+async def create_uspd(request: Request, uspd: Uspd):
   try:
-    uspd = UspdsRepository().update(uspd)
+    uspd = UspdsRepository().create(uspd)
     if not uspd is None:
+      uspd_list: list[UspdModel] | None = UspdsRepository().get_all()
       args = {
         "request": request,
         "title": 'USPD settings',
-        "uspd": uspd,
+        "uspds": uspd_list,
+      }
+      response = Templates.TemplateResponse("uspd_settings.html", args)
+      response.headers['HX-Trigger'] = json.dumps({"showMessage": "УСПД успешно зарегистрировано"})
+      return response
+
+  except Exception as err:
+    response = RedirectResponse(url="/settings/uspd",
+                                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                                headers={
+                                  "HX-Trigger": json.dumps({"showMessage": err})
+                                },)
+    return response
+
+
+@public_api.put("/settings/uspd", tags=["uspds"])
+async def update_uspd(request: Request, uspd: Uspd):
+  log.info(uspd)
+  try:
+    uspd = UspdsRepository().update(uspd)
+    if not uspd is None:
+      uspd_list: list[UspdModel] | None = UspdsRepository().get_all()
+      args = {
+        "request": request,
+        "title": 'USPD settings',
+        "uspds": uspd_list,
       }
       response = Templates.TemplateResponse("uspd_settings.html", args)
       response.headers['HX-Trigger'] = json.dumps({"showMessage": "Настройки УСПД успешно сохранены"})
@@ -105,6 +131,36 @@ async def update_uspd_settings(request: Request, uspd: Uspd):
     return response
 
 
+@public_api.delete("/settings/uspd/{uspd_id}", tags=["uspds"])
+async def delete_uspd(request: Request, uspd_id: int):
+  try:
+    uspd = UspdsRepository().delete(uspd_id)
+    if not uspd is None:
+      args = {
+        "request": request,
+        "title": 'USPD settings',
+      }
+      response = Templates.TemplateResponse("uspd_settings.html", args)
+      response.headers['HX-Trigger'] = json.dumps({"showMessage": "УСПД удалено"})
+      return response
+
+  except Exception as err:
+    args = {
+      "request": request,
+      "title": 'USPD settings',
+    }
+    response = Templates.TemplateResponse("uspd_settings.html", args)
+    response.headers['HX-Trigger'] = json.dumps({"showMessage": ValueError(err.args[0])})
+    return response
+
+    # response = RedirectResponse(url="/settings/uspd",
+    #                             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+    #                             headers={
+    #                               "HX-Trigger": json.dumps({"showMessage": ValueError(err.args[0])})
+    #                             },)
+    # return response
+
+
 @public_api.get("/settings/general", response_class=HTMLResponse)
 async def general_settings(request: Request):
   args = {
@@ -113,4 +169,19 @@ async def general_settings(request: Request):
   }
   return Templates.TemplateResponse("general_settings.html", args)
 
+
+# @public_api.put("/test", tags=["data"])
+# # async def test(request: Request, uspd: tuple[int, str, str, str]):
+# async def test(request: Request):
+#   try:
+#     # data = json.load(request.body())
+#     # log.info(data["id"])
+#     # data = request.form.get('id')
+#     # data = request.values
+#     # data = json.load(request.headers.values().pop(6))
+#     # log.info(data)
+#     return "JSON Received!"
+#
+#   except Exception as err:
+#     return err
 

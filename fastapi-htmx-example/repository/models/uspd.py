@@ -1,6 +1,6 @@
 class UspdModel:
-  def __init__(self, id: int, address: str, access_level: str, password: str):
-    self.id: int = id
-    self.address: str = address
-    self.access_level: str = access_level
-    self.password: str = password
+  def __init__(self, props: tuple[int, str, str, str]):
+    self.id: int = props[0]
+    self.address: str = props[1]
+    self.access_level: str = props[2]
+    self.password: str = props[3]
